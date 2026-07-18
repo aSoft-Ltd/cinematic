@@ -1,5 +1,4 @@
 import org.jetbrains.compose.ExperimentalComposeLibrary
-import org.jetbrains.kotlin.gradle.targets.js.npm.tasks.KotlinNpmInstallTask
 
 plugins {
     kotlin("multiplatform")
@@ -12,10 +11,10 @@ description = "Bindings for Live<S> object to be used with compose"
 
 kotlin {
     if (Targeting.JVM) jvm { library(jupiter = false) }
-    if (Targeting.JS) js(IR) { library() } //
+    if (Targeting.JS) js { library() } //
     if (Targeting.WASM) wasmJs { library() }
 
-    val osxTargets = if (Targeting.OSX) osxTargets() else listOf()
+    val osxTargets = if (Targeting.OSX) osxComposeTargets() else listOf()
 //    val ndkTargets = if (Targeting.NDK) ndkTargets() else listOf()
 //    val linuxTargets = if (Targeting.LINUX) linuxTargets() else listOf()
 //    val mingwTargets = if (Targeting.MINGW) mingwTargets() else listOf()

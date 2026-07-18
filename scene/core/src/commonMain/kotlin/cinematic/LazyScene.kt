@@ -20,5 +20,6 @@ abstract class LazyScene<out S>(state: LazyState<S>) : Scene<LazyState<S>>(state
 
     open fun deInitialize() {
         ui.value = Pending
+        ui.stopAll()
     }
 }

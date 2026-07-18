@@ -1,14 +1,14 @@
 plugins {
-    kotlin("js")
+    kotlin("multiplatform")
     id("tz.co.asoft.library")
 }
 
 description = "An extension of the Live<T> targeted for react"
 
 kotlin {
-    js(IR) { browserLib() }
+    js { browserLib() }
     sourceSets {
-        val main by getting {
+        val jsMain by getting {
             dependencies {
                 api(projects.cinematicLiveCore)
                 api(project.dependencies.platform(kotlinw.bom))

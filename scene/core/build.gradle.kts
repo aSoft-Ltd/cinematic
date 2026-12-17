@@ -1,25 +1,18 @@
 plugins {
-    id("com.android.library")
+    alias(androidx.plugins.library.multi.platform)
     kotlin("multiplatform")
     id("tz.co.asoft.library")
 }
 
 description = "A multiplatfrom library for authoring Scenes (viewmodel) in an MVIVM architecture"
 
-configureAndroid("src/androidMain") {
-    namespace = "tz.co.asoft.cinematic.scene.core"
-    defaultConfig {
-        minSdk = 14
-    }
-
-    lintOptions {
-        isAbortOnError = false
-    }
-}
-
 kotlin {
-    androidTarget { library() }
-    jvm { library() }
+    if (Targeting.ANDROID)  android {
+        namespace = "tz.co.asoft.cinematic.scene.core"
+        minSdk = 14
+        compileSdk { version = release(androidx.versions.compile.sdk.get().toInt()) }
+    }
+    if (Targeting.JVM) jvm { library() }
     if (Targeting.JS) js { library() }
     if (Targeting.WASM) wasmJs { library() }
     if (Targeting.WASM) wasmWasi { library() }
